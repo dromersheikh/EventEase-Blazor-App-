@@ -1,0 +1,39 @@
+@page "/attendance"
+@inject SessionService Session
+
+<h3>Attendance Tracker</h3>
+
+@if (Session.Attendees.Count == 0)
+{
+    <p>No attendees yet.</p>
+}
+else
+{
+    <ul>
+        @foreach (var attendee in Session.Attendees)
+        {
+            <li>@attendee</li>
+        }
+    </ul>
+}
+
+<input @bind="name" placeholder="Enter Name" />
+<button @onclick="CheckIn">Check In</button>
+<button @onclick="CheckOut">Check Out</button>
+
+@code {
+    private string name = "";
+
+    private void CheckIn()
+    {
+        if (!string.IsNullOrWhiteSpace(name))
+        {
+            Session.Attendees.Add(name);
+        }
+    }
+
+    private void CheckOut()
+    {
+        Session.Attendees.Remove(name);
+    }
+}

@@ -1,0 +1,27 @@
+@page "/registration"
+@using System.ComponentModel.DataAnnotations
+
+<EditForm Model="@registration" OnValidSubmit="HandleValidSubmit">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <InputText @bind-Value="registration.Name" placeholder="Enter Name" />
+    <InputText @bind-Value="registration.Email" placeholder="Enter Email" />
+
+    <button type="submit">Register</button>
+</EditForm>
+
+@code {
+    private RegistrationModel registration = new();
+
+    private void HandleValidSubmit()
+    {
+        Console.WriteLine($"Registered: {registration.Name}, {registration.Email}");
+    }
+
+    public class RegistrationModel
+    {
+        [Required] public string Name { get; set; } = "";
+        [Required, EmailAddress] public string Email { get; set; } = "";
+    }
+}
